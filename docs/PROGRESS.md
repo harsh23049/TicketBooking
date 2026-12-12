@@ -5,15 +5,15 @@
 - [x] Review the assessment, verify the fresh repository, and agree on the stack and design.
 - [x] Verify the backend foundation and isolated PostgreSQL migrations.
 - [x] Registration, login, JWT authentication, and admin authorization.
-- [ ] Admin event create, update, delete, and add-seats. Protected upcoming list and search by name, venue, category, date range, and price range.
-- [ ] Booking, historical price, and My Bookings. Verify rollback and concurrent booking against PostgreSQL.
-- [ ] Owner-only cancellation before start. Verify status transition, inventory restoration, and concurrent cancellation.
+- [x] Admin event create, update, delete, and add-seats. Protected upcoming list and search by name, venue, category, date range, and price range.
+- [x] Booking, historical price, and My Bookings. Verify rollback and concurrent booking against PostgreSQL.
+- [x] Owner-only cancellation before start. Verify status transition, inventory restoration, and concurrent cancellation.
 - [ ] React/Tailwind UI for auth, upcoming events, search, booking, My Bookings, cancellation, and admin event management.
 - [ ] Fresh-clone verification, screenshots, test report, AI usage reflection and original histories, Git trailer review, and public repo or Git bundle submission.
 
 ## Current milestone
 
-Registration and login GREEN are verified. Event management is next.
+Registration and login GREEN are verified. The backend is green. Frontend and integration are next.
 
 ## Decisions
 
@@ -41,3 +41,7 @@ RED returned twelve expected failures for missing discovery behavior and one pas
 ## Atomic booking
 
 Booking schema was applied to dev and test. RED returned 12 expected failures. GREEN passed all 47 tests and typecheck, including competing seven-seat requests, exact historical pricing, restricted deletion, and rollback after a forced PostgreSQL insert failure.
+
+## Booking history and cancellation
+
+RED returned seven expected failures. GREEN passed all 54 tests, typecheck, and the backend production build. Tests proved owner isolation, a single restoration under concurrent cancellation, and rollback when restoration violates an inventory constraint. Six development demo events were seeded.
