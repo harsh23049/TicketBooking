@@ -26,7 +26,10 @@ export function fixtures() {
 
   afterAll(async () => {
     try {
-      if (events.size) await pool.query('DELETE FROM "Event" WHERE id = ANY($1::uuid[])', [[...events]]);
+      if (events.size) {
+        await pool.query('DELETE FROM "Booking" WHERE "eventId" = ANY($1::uuid[])', [[...events]]);
+        await pool.query('DELETE FROM "Event" WHERE id = ANY($1::uuid[])', [[...events]]);
+      }
       await pool.query('DELETE FROM "User" WHERE id = ANY($1::uuid[])', [[...users]]);
     } finally {
       await pool.end();
@@ -37,6 +40,15 @@ export function fixtures() {
     pool,
     users,
     events,
+    async event({ seats = 10, dateTime = futureDate(), price = "250.50" } = {}) {
+      const id = randomUUID();
+      events.add(id);
+      await pool.query(
+        'INSERT INTO "Event" (id, "eventCode", name, venue, category, "dateTime", "ticketPrice", "totalSeats", "availableSeats", "updatedAt") VALUES ($1::uuid,$1::text,$2,$3,$4,$5,$6,10,$7,now())',
+        [id, "Booking fixture", "Town Hall", "Music", dateTime, price, seats],
+      );
+      return id;
+    },
     async user(role: "USER" | "ADMIN" = "USER") {
       const id = randomUUID();
       users.add(id);
