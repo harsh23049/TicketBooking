@@ -4,11 +4,9 @@ import { database } from "../config/database.js";
 import { publicUser } from "../modules/auth/auth.service.js";
 import { HttpError } from "./errors.js";
 
-declare global {
-  namespace Express {
-    interface Request {
-      user?: { id: string; name: string; email: string; role: "USER" | "ADMIN" };
-    }
+declare module "express-serve-static-core" {
+  interface Request {
+    user?: { id: string; name: string; email: string; role: "USER" | "ADMIN" };
   }
 }
 

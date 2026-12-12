@@ -1,13 +1,17 @@
 # Assessment traceability
 
-| Assessment requirement | Implementation and verification | Status |
+| Requirement | Implementation and evidence | Status |
 | --- | --- | --- |
-| REST backend and persistent database | Express, PostgreSQL Compose, Prisma migration, HTTP health check | Foundation verified |
-| Registration, login, token-based authentication | Auth module and HTTP tests | Registration, login and token verification passed |
-| Admin event CRUD and add seats, authenticated listing and search | Events module and PostgreSQL API tests | Admin operations and discovery verified |
-| Unique event codes, valid ticket count, time and availability checks | Schema constraints and service tests | Verified |
-| Booking record, transaction, historical price and My Bookings | Booking module and PostgreSQL tests | Verified |
-| Owner cancellation before start, restoration once | Guarded transaction and PostgreSQL concurrency test | Verified |
-| Responsive React and Tailwind SPA, customer and admin journeys | Frontend and browser verification | Pending |
-| Fresh Git history, genuine TDD, AI co-authorship | Existing initial commit and separate foundation and RED commits | In progress |
-| README, screenshots, test report, original AI histories, public repo or bundle | Repository submission artifacts | Pending |
+| REST API and persistent storage | Express and Docker PostgreSQL. Prisma migrations verified against real dev and isolated test databases. | Verified |
+| Register, login, token authentication and authorization | Auth routes, Prisma unique email, bcrypt hash, JWT and current database role. Registration and login HTTP tests. | Verified |
+| Admin CRUD and add seats | Event routes, uniqueness and inventory constraints, event management tests, Chrome admin journey. | Verified |
+| Upcoming list and name, venue, category, date and price search | Protected event routes and discovery tests. Customer Chrome journey covers combined search. | Verified |
+| Eligible ticket booking, atomic deduction, persisted exact total | Booking service and PostgreSQL quantity, time, price, concurrency and rollback tests. | Verified |
+| Own booking history and owner cancellation before start | Booking routes and PostgreSQL history, owner, time, concurrency and rollback tests. Chrome customer journey. | Verified |
+| React, HTML5, CSS3 and Tailwind SPA, customer and admin journeys | React pages and filters, dialog controls, Playwright flows, real desktop and mobile screenshots. | Verified |
+| Version control, fresh repo and true test-first history | Initial README commit plus separate RED/GREEN commits for registration, auth, event operations, discovery, booking, and cancellation. | Verified locally |
+| AI co-author attribution and My AI Usage | Codex trailers on assisted commits and README's factual usage draft. | User's personal reflection pending |
+| Original AI conversation records | Native Codex session located and private working snapshot preserved. | Complete shareable Codex export and any external sessions pending |
+| README, screenshots and test report | Setup, architecture, API, four Chrome captures, and executed results. | Present |
+| Public Git repository or Git bundle | Existing GitHub remote is the delivery target. See final audit for access status. | Confirm public access or use a bundle |
+| Deployment | Optional in assessment. | Deferred |

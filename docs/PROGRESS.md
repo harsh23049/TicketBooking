@@ -8,12 +8,13 @@
 - [x] Admin event create, update, delete, and add-seats. Protected upcoming list and search by name, venue, category, date range, and price range.
 - [x] Booking, historical price, and My Bookings. Verify rollback and concurrent booking against PostgreSQL.
 - [x] Owner-only cancellation before start. Verify status transition, inventory restoration, and concurrent cancellation.
-- [ ] React/Tailwind UI for auth, upcoming events, search, booking, My Bookings, cancellation, and admin event management.
-- [ ] Fresh-clone verification, screenshots, test report, AI usage reflection and original histories, Git trailer review, and public repo or Git bundle submission.
+- [x] React/Tailwind UI for auth, upcoming events, search, booking, My Bookings, cancellation, and admin event management.
+- [x] Screenshots, test report, and final application checks.
+- [ ] Complete shareable AI histories and personal reflection.
 
 ## Current milestone
 
-Registration and login GREEN are verified. The backend is green. Frontend and integration are next.
+Registration and login GREEN are verified. Functional MVP is complete. Final assessment artifacts are tracked in REQUIREMENTS.md.
 
 ## Decisions
 
@@ -26,7 +27,7 @@ Registration and login GREEN are verified. The backend is green. Frontend and in
 
 Both PostgreSQL containers reported healthy. The initial User migration applied successfully to development and test. Typecheck and build passed. The full suite returned one passing health test and four expected registration failures. Every registration request returned 404 because the route is still to be implemented.
 
-npm audit reported a high-severity advisory in Effect through the Prisma development CLI dependency tree. The report suggests a breaking Prisma downgrade. Dependency remediation remains open.
+Initial npm audit flagged Effect through Prisma's CLI configuration. The verified scoped override resolved the finding without changing the Prisma major release.
 
 Registration GREEN passed all five tests and typecheck. Login RED returned seven expected 404 failures. JWT login and profile GREEN passed all 12 tests and typecheck. The admin provisioning command is available.
 
@@ -45,3 +46,7 @@ Booking schema was applied to dev and test. RED returned 12 expected failures. G
 ## Booking history and cancellation
 
 RED returned seven expected failures. GREEN passed all 54 tests, typecheck, and the backend production build. Tests proved owner isolation, a single restoration under concurrent cancellation, and rollback when restoration violates an inventory constraint. Six development demo events were seeded.
+
+## Frontend and final verification
+
+The customer and administrator flows passed in Chrome on the real isolated API. Captured desktop discovery, mobile discovery, My Bookings, and admin event management. Final validation passed 54 backend tests, three frontend unit tests, two Chrome journeys, both builds, lint, migration checks, and dependency audits. See TEST_REPORT.md.
