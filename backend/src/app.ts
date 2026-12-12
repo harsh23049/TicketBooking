@@ -1,9 +1,11 @@
+import cors from "cors";
 import express from "express";
 import { handleError } from "./middleware/errors.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 
 export const app = express();
 
+app.use(cors({ origin: process.env.FRONTEND_ORIGIN ?? "http://localhost:5173" }));
 app.use(express.json());
 
 app.get("/api/health", (_request, response) => {

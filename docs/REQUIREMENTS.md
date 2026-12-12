@@ -3,7 +3,7 @@
 | Assessment requirement | Implementation and verification | Status |
 | --- | --- | --- |
 | REST backend and persistent database | Express, PostgreSQL Compose, Prisma migration, HTTP health check | Foundation verified |
-| Registration, login, token-based authentication | Auth module and HTTP tests | Registration verified, login pending |
+| Registration, login, token-based authentication | Auth module and HTTP tests | Registration, login and token verification passed |
 | Admin event CRUD and add seats, authenticated listing and search | Events module and PostgreSQL API tests | Pending |
 | Unique event codes, valid ticket count, time and availability checks | Schema constraints and service tests | Pending |
 | Booking record, transaction, historical price and My Bookings | Booking module and PostgreSQL tests | Pending |

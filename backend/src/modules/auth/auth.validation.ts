@@ -15,3 +15,8 @@ export const registrationInput = z.object({
   email: emailField,
   password: passwordField,
 });
+
+export const loginInput = z.object({
+  email: emailField,
+  password: passwordField,
+});

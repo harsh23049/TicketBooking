@@ -4,7 +4,7 @@
 
 - [x] Review the assessment, verify the fresh repository, and agree on the stack and design.
 - [x] Verify the backend foundation and isolated PostgreSQL migrations.
-- [ ] Registration, login, JWT authentication, and admin authorization.
+- [x] Registration, login, JWT authentication, and admin authorization.
 - [ ] Admin event create, update, delete, and add-seats. Protected upcoming list and search by name, venue, category, date range, and price range.
 - [ ] Booking, historical price, and My Bookings. Verify rollback and concurrent booking against PostgreSQL.
 - [ ] Owner-only cancellation before start. Verify status transition, inventory restoration, and concurrent cancellation.
@@ -13,7 +13,7 @@
 
 ## Current milestone
 
-Registration GREEN is verified. The registration API will return an explicit public user payload on success. Login will issue the token in a separate slice.
+Registration and login GREEN are verified. Event management is next.
 
 ## Decisions
 
@@ -28,4 +28,4 @@ Both PostgreSQL containers reported healthy. The initial User migration applied 
 
 npm audit reported a high-severity advisory in Effect through the Prisma development CLI dependency tree. The report suggests a breaking Prisma downgrade. Dependency remediation remains open.
 
-Registration GREEN passed all five tests and typecheck. Next is login and authorization RED.
+Registration GREEN passed all five tests and typecheck. Login RED returned seven expected 404 failures. JWT login and profile GREEN passed all 12 tests and typecheck. The admin provisioning command is available.
