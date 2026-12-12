@@ -37,3 +37,7 @@ Event schema and inventory constraints were migrated to dev and test. RED return
 ## Event discovery
 
 RED returned twelve expected failures for missing discovery behavior and one passing authorization test. GREEN passed all 35 tests and typecheck. Booking is next.
+
+## Atomic booking
+
+Booking schema was applied to dev and test. RED returned 12 expected failures. GREEN passed all 47 tests and typecheck, including competing seven-seat requests, exact historical pricing, restricted deletion, and rollback after a forced PostgreSQL insert failure.
