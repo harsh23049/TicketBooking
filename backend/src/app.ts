@@ -1,4 +1,6 @@
 import express from "express";
+import { handleError } from "./middleware/errors.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 export const app = express();
 
@@ -7,3 +9,9 @@ app.use(express.json());
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok" });
 });
+
+app.use("/api/auth", authRouter);
+app.use((_request, response) => {
+  response.status(404).json({ error: "Route not found." });
+});
+app.use(handleError);

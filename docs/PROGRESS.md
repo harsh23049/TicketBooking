@@ -13,14 +13,14 @@
 
 ## Current milestone
 
-Registration RED is verified and awaiting review. The registration API will return an explicit public user payload on success. Login will issue the token in a separate slice.
+Registration GREEN is verified. The registration API will return an explicit public user payload on success. Login will issue the token in a separate slice.
 
 ## Decisions
 
 - Keep Express modules for auth, events, and bookings in a single backend. Services own business rules and Prisma owns database access.
 - Use PostgreSQL 16 via Compose. The local development database is persistent on port 5434. The isolated test database is disposable on port 5433, so apply its migrations after restarting its container.
 - Use exact decimal money, UTC timestamps, and atomic booking and cancellation writes. Preserve booking history by rejecting deletion of events with bookings.
-- Use the assessment's TDD review gates and obtain approval before creating commits.
+- Run and commit genuine RED and GREEN steps in sequence.
 
 ## Latest verification
 
@@ -28,4 +28,4 @@ Both PostgreSQL containers reported healthy. The initial User migration applied 
 
 npm audit reported a high-severity advisory in Effect through the Prisma development CLI dependency tree. The report suggests a breaking Prisma downgrade. Dependency remediation remains open.
 
-Next action after approval is the registration GREEN slice, followed by the passing regression suite and review.
+Registration GREEN passed all five tests and typecheck. Next is login and authorization RED.

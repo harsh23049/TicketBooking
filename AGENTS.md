@@ -8,8 +8,8 @@ Use database uniqueness for normalized emails and event codes. Public registrati
 
 ## Development workflow
 
-Write meaningful Vitest/Supertest tests first. Run them and show a behavioral RED for review before implementing each significant backend slice. Run focused and regression tests after implementation and refactor only when justified. Use an isolated real PostgreSQL test database to verify transactions and concurrency. From backend, run npm test, npm run typecheck, and npm run build. See docs/PROGRESS.md for the current milestone.
+Write meaningful Vitest/Supertest tests first. Run and commit a behavioral RED before implementing each significant backend slice. Continue autonomously through GREEN and regression checks. Run focused and regression tests after implementation and refactor only when justified. Use an isolated real PostgreSQL test database to verify transactions and concurrency. From backend, run npm test, npm run typecheck, and npm run build. See docs/PROGRESS.md for the current milestone.
 
-Get approval before commits, pushes, destructive operations, major architecture or stack changes, or deployment. Every AI-assisted commit needs two empty lines before the AI co-author trailer. Preserve all original AI session histories or public share links in prompts/ and document actual usage under My AI Usage in the README. Keep secrets out of Git.
+Commit and push verified milestones to the existing remote. Escalate destructive operations, major scope changes, and deployment decisions. Every AI-assisted commit needs two empty lines before the AI co-author trailer. Preserve all original AI session histories or public share links in prompts/ and document actual usage under My AI Usage in the README. Keep secrets out of Git.
 
 Prioritize assessment requirements. Avoid microservices, Redis, payments, and unrelated infrastructure. Explain engineering decisions in concise Hinglish.
