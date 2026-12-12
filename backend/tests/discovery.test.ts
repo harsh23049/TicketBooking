@@ -7,7 +7,7 @@ import { fixtures, futureDate } from "./fixtures.js";
 const api = request(app);
 const data = fixtures();
 const tag = randomUUID();
-const ids = [randomUUID(), randomUUID(), randomUUID()];
+const ids: string[] = [randomUUID(), randomUUID(), randomUUID()];
 const names = [`Late Jazz ${tag}`, `Early Film ${tag}`, `Past Jazz ${tag}`];
 const dates = [futureDate(3), futureDate(2), futureDate(-1)];
 let auth: string;

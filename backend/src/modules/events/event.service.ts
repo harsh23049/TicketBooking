@@ -1,7 +1,7 @@
 import type { z } from "zod";
 import { database } from "../../config/database.js";
 import { HttpError, isDatabaseError } from "../../middleware/errors.js";
-import { MAX_SEATS, type newEvent, type eventUpdate } from "./event.validation.js";
+import { MAX_SEATS, type newEvent, type eventUpdate, type eventFilters } from "./event.validation.js";
 
 function handleEventWriteError(error: unknown): never {
   if (isDatabaseError(error, "P2002")) throw new HttpError(409, "Event code already exists.");
@@ -44,4 +44,31 @@ export async function addSeats(id: string, seats: number) {
     throw new HttpError(404, "Event not found.");
   }
   throw new HttpError(409, "Event capacity limit would be exceeded.");
+}
+
+export function listEvents(all: boolean) {
+  return database().event.findMany({
+    where: all ? {} : { dateTime: { gt: new Date() } },
+    orderBy: [{ dateTime: "asc" }, { id: "asc" }],
+  });
+}
+
+function containsLiteral(value: string | undefined) {
+  return value === undefined ? undefined : {
+    contains: value.replace(/[\\%_]/g, "\\$&"),
+    mode: "insensitive" as const,
+  };
+}
+
+export function searchEvents(filters: z.output<typeof eventFilters>) {
+  return database().event.findMany({
+    where: {
+      name: containsLiteral(filters.name),
+      venue: containsLiteral(filters.venue),
+      category: filters.category ? { equals: filters.category, mode: "insensitive" } : undefined,
+      dateTime: { gt: new Date(), gte: filters.dateFrom, lte: filters.dateTo },
+      ticketPrice: { gte: filters.minPrice, lte: filters.maxPrice },
+    },
+    orderBy: [{ dateTime: "asc" }, { id: "asc" }],
+  });
 }

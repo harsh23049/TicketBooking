@@ -23,3 +23,21 @@ export const eventUpdate = eventDetails.partial().refine(
   "Provide at least one event field to update.",
 );
 export const seatIncrease = z.strictObject({ seats: seatCount });
+
+const filterText = z.string().trim().min(1).max(160);
+export const eventListQuery = z.strictObject({ scope: z.enum(["upcoming", "all"]).default("upcoming") });
+export const eventFilters = z.strictObject({
+  name: filterText.optional(),
+  venue: filterText.optional(),
+  category: filterText.optional(),
+  dateFrom: timestamp.optional(),
+  dateTo: timestamp.optional(),
+  minPrice: money.optional(),
+  maxPrice: money.optional(),
+}).refine(
+  ({ dateFrom, dateTo }) => !dateFrom || !dateTo || dateFrom <= dateTo,
+  "The start date must be on or before the end date.",
+).refine(
+  ({ minPrice, maxPrice }) => minPrice === undefined || maxPrice === undefined || Number(minPrice) <= Number(maxPrice),
+  "Minimum price must be at most maximum price.",
+);

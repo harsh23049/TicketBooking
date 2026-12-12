@@ -33,3 +33,7 @@ Registration GREEN passed all five tests and typecheck. Login RED returned seven
 ## Event administration
 
 Event schema and inventory constraints were migrated to dev and test. RED returned ten expected failures. GREEN passed all 22 tests and typecheck. Discovery is next.
+
+## Event discovery
+
+RED returned twelve expected failures for missing discovery behavior and one passing authorization test. GREEN passed all 35 tests and typecheck. Booking is next.

@@ -1,11 +1,24 @@
 import { Router } from "express";
+import { HttpError } from "../../middleware/errors.js";
 import { authenticate, requireAdmin } from "../../middleware/auth.js";
-import { addSeats, createEvent, deleteEvent, updateEvent } from "./event.service.js";
-import { entityId, eventUpdate, newEvent, seatIncrease } from "./event.validation.js";
+import { addSeats, createEvent, deleteEvent, listEvents, searchEvents, updateEvent } from "./event.service.js";
+import { entityId, eventFilters, eventListQuery, eventUpdate, newEvent, seatIncrease } from "./event.validation.js";
 
 export const eventRouter = Router();
 
 eventRouter.use(authenticate);
+
+eventRouter.get("/", async (request, response) => {
+  const { scope } = eventListQuery.parse(request.query);
+  if (scope === "all" && request.user?.role !== "ADMIN") {
+    throw new HttpError(403, "Administrator access is required.");
+  }
+  response.json({ events: await listEvents(scope === "all") });
+});
+
+eventRouter.get("/search", async (request, response) => {
+  response.json({ events: await searchEvents(eventFilters.parse(request.query)) });
+});
 
 eventRouter.post("/", requireAdmin, async (request, response) => {
   const event = await createEvent(newEvent.parse(request.body));

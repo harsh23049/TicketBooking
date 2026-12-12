@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | REST backend and persistent database | Express, PostgreSQL Compose, Prisma migration, HTTP health check | Foundation verified |
 | Registration, login, token-based authentication | Auth module and HTTP tests | Registration, login and token verification passed |
-| Admin event CRUD and add seats, authenticated listing and search | Events module and PostgreSQL API tests | Admin operations verified, discovery pending |
+| Admin event CRUD and add seats, authenticated listing and search | Events module and PostgreSQL API tests | Admin operations and discovery verified |
 | Unique event codes, valid ticket count, time and availability checks | Schema constraints and service tests | Pending |
 | Booking record, transaction, historical price and My Bookings | Booking module and PostgreSQL tests | Pending |
 | Owner cancellation before start, restoration once | Guarded transaction and PostgreSQL concurrency test | Pending |
