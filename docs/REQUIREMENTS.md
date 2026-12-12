@@ -13,5 +13,5 @@
 | AI co-author attribution and My AI Usage | Codex trailers on assisted commits and README's factual usage draft. | User's personal reflection pending |
 | Original AI conversation records | Native Codex session located and private working snapshot preserved. | Complete shareable Codex export and any external sessions pending |
 | README, screenshots and test report | Setup, architecture, API, four Chrome captures, and executed results. | Present |
-| Public Git repository or Git bundle | Existing GitHub remote is the delivery target. See final audit for access status. | Confirm public access or use a bundle |
+| Public Git repository or Git bundle | Existing GitHub repository returned HTTP 200 to an unauthenticated repository API request. | Public access verified |
 | Deployment | Optional in assessment. | Deferred |

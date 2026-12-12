@@ -7,11 +7,15 @@ Run on 12 December 2026 with Node `24.24.0`, PostgreSQL `16.16`, Vitest `5.1.2`,
 | Backend HTTP and PostgreSQL integration suite | 54 passed across 7 files |
 | Backend coverage | 93.51% statements, 83.72% branches, 97.82% functions, 94.70% lines |
 | Frontend unit suite | 3 passed. Covers booking and cancellation eligibility and local-day filter bounds. |
-| Frontend utility coverage | 60% lines in the scoped formatting module. This is not a SPA coverage measure. |
+| Frontend utility coverage | 60% of lines in the scoped formatting module. |
 | Browser suite | 2 real Chrome journeys passed on the isolated PostgreSQL database |
 | Lint, backend TypeScript, backend production build, frontend TypeScript and Vite build | Passed |
 | Prisma migration status | All three migrations applied in dev and test |
+| Clean tracked archive | Three clean installs, lint, both builds, test migration check, and frontend unit tests passed. |
+| Admin CLI | Verified bcrypt storage, ADMIN role, and duplicate refusal for a disposable test account. |
 | npm audit | 0 reported vulnerabilities in root, backend, and frontend at verification time |
+
+npm emitted dependency lifecycle-script review notices on clean install. Generation, builds, and checks completed successfully.
 
 ## Database and browser evidence
 

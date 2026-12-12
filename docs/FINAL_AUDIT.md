@@ -41,6 +41,6 @@ The eleven required business endpoints and all customer and administrator screen
 
 ## Submission items
 
-Follow [README setup](../README.md#local-setup). The initial README commit is preserved. Genuine RED/GREEN commits record all six significant backend cycles. Authentication behavior and booking concurrency were tested before the respective implementations. A remote GitHub URL is configured. Use a public link if an anonymous reader can access it. For a private submission, include the remaining AI artifacts in Git, then create and verify a Git bundle as described in the assessment.
+Follow [README setup](../README.md#local-setup). The initial README commit is preserved. Genuine RED/GREEN commits record all six significant backend cycles. Authentication behavior and booking concurrency were tested before the respective implementations. The configured GitHub repository returned HTTP 200 to an anonymous request. Use its public URL after the remaining AI artifacts are ready. A verified Git bundle is also an assessment-supported submission format.
 
 The active Codex session cannot be captured in its entirety until it ends and may include private tool and environment metadata. Use the native record or an original share link after review. Collect any external AI sessions and add the user's own reflection to My AI Usage. Full submission readiness depends on those artifacts. The documented functionality is complete without deployment.
