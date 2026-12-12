@@ -6,3 +6,6 @@ coverage/
 !.env.example
 /backend/src/generated/
 .DS_Store
+/frontend/playwright-report/
+/frontend/test-results/
+/prompts/_private/
