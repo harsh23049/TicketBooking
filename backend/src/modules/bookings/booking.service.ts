@@ -1,10 +1,10 @@
-import { database } from "../../config/database.js";
+import { database, databaseSchema } from "../../config/database.js";
 import { Prisma } from "../../generated/prisma/client.js";
 import { HttpError } from "../../middleware/errors.js";
 
 async function lockEvent(transaction: Prisma.TransactionClient, id: string) {
   const [event] = await transaction.$queryRaw<{ id: string }[]>`
-    SELECT id FROM "Event" WHERE id = ${id}::uuid FOR UPDATE
+    SELECT id FROM ${Prisma.raw(databaseSchema())}."Event" WHERE id = ${id}::uuid FOR UPDATE
   `;
   if (!event) throw new HttpError(404, "Event not found.");
 }
@@ -14,7 +14,7 @@ export function bookEvent(eventId: string, userId: string, tickets: number) {
     // Lock first so the time check runs after any competing event write.
     await lockEvent(transaction, eventId);
     const [event] = await transaction.$queryRaw<{ price: string; bookedAt: Date }[]>`
-      UPDATE "Event"
+      UPDATE ${Prisma.raw(databaseSchema())}."Event"
       SET "availableSeats" = "availableSeats" - ${tickets}::integer,
           "updatedAt" = clock_timestamp()
       WHERE id = ${eventId}::uuid
@@ -24,7 +24,7 @@ export function bookEvent(eventId: string, userId: string, tickets: number) {
     `;
     if (!event) {
       const [state] = await transaction.$queryRaw<{ started: boolean }[]>`
-        SELECT "dateTime" <= clock_timestamp() AS started FROM "Event" WHERE id = ${eventId}::uuid
+        SELECT "dateTime" <= clock_timestamp() AS started FROM ${Prisma.raw(databaseSchema())}."Event" WHERE id = ${eventId}::uuid
       `;
       throw new HttpError(409, state.started ? "This event has already started." : "There are not enough seats available.");
     }
@@ -57,9 +57,9 @@ export function cancelBooking(id: string, userId: string) {
     // Keep the lock order consistent with booking and serialize event edits.
     await lockEvent(transaction, booking.eventId);
     const [cancelled] = await transaction.$queryRaw<{ tickets: number }[]>`
-      UPDATE "Booking" b
+      UPDATE ${Prisma.raw(databaseSchema())}."Booking" b
       SET status = 'CANCELLED', "cancelledAt" = clock_timestamp()
-      FROM "Event" e
+      FROM ${Prisma.raw(databaseSchema())}."Event" e
       WHERE b.id = ${id}::uuid AND b."userId" = ${userId}::uuid
         AND b.status = 'CONFIRMED'
         AND e.id = b."eventId" AND e."dateTime" > clock_timestamp()

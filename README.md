@@ -73,6 +73,10 @@ npm run dev
 
 Open **http://localhost:5173**. Use the exact origin shown above or update `FRONTEND_ORIGIN` to match the URL in your browser. The liveness endpoint is `GET http://localhost:3000/api/health`.
 
+## Production database
+
+See [Neon production setup](docs/PRODUCTION_DATABASE.md) for the separate environment file, offline preflight, guarded migration command, and pooled API startup.
+
 ## API
 
 All event and booking routes require `Authorization: Bearer <token>`. Dates use ISO 8601 with an offset. Prices are serialized as decimal strings. Error responses have an `error` string.
