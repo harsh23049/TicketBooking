@@ -3,6 +3,8 @@ import express from "express";
 import { handleError } from "./middleware/errors.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 
+import { eventRouter } from "./modules/events/event.routes.js";
+
 export const app = express();
 
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN ?? "http://localhost:5173" }));
@@ -13,6 +15,7 @@ app.get("/api/health", (_request, response) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/events", eventRouter);
 app.use((_request, response) => {
   response.status(404).json({ error: "Route not found." });
 });

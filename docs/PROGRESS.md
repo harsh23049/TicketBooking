@@ -29,3 +29,7 @@ Both PostgreSQL containers reported healthy. The initial User migration applied 
 npm audit reported a high-severity advisory in Effect through the Prisma development CLI dependency tree. The report suggests a breaking Prisma downgrade. Dependency remediation remains open.
 
 Registration GREEN passed all five tests and typecheck. Login RED returned seven expected 404 failures. JWT login and profile GREEN passed all 12 tests and typecheck. The admin provisioning command is available.
+
+## Event administration
+
+Event schema and inventory constraints were migrated to dev and test. RED returned ten expected failures. GREEN passed all 22 tests and typecheck. Discovery is next.
