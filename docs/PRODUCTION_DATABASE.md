@@ -81,7 +81,7 @@ The ten fictional demo events have stable codes, ten categories, India-local sta
 | Runtime | Node |
 | Node.js version | `24.24.0`, set with `NODE_VERSION` |
 | Build command | `npm ci --include=dev && npm run build` |
-| Start command | `npm run start:prod` |
+| Start command | `npm start` |
 | Health check path | `/api/health` |
 
 Set the following values in Render's environment settings:
@@ -95,7 +95,9 @@ Set the following values in Render's environment settings:
 | `FRONTEND_ORIGIN` | Once Vercel is live, set the exact HTTPS origin, for example `https://your-project.vercel.app`. Omit the trailing slash and path. Until this is set, cross-origin browser requests receive no CORS permission. |
 | `PORT` | Supplied by Render. The server binds to `0.0.0.0` on that port. |
 
-The build installs locked dependencies, generates the Prisma client, and compiles TypeScript. The start command opens the HTTP listener using dashboard variables. Migrations and provisioning remain separate operator commands. The `/api/health` endpoint verifies HTTP liveness. Prisma uses the pooled database URL and explicitly targets the `ticketbooking` schema. Keep `DIRECT_URL` and the `ADMIN_*` variables in local operator configuration.
+The build installs locked dependencies, generates the Prisma client, and compiles TypeScript. `npm start` opens the HTTP listener using dashboard variables. `npm run start:prod` is an alias for the same entry point. Migrations and provisioning remain separate operator commands. The `/api/health` endpoint verifies HTTP liveness. Prisma uses the pooled database URL and explicitly targets the `ticketbooking` schema. Keep `DIRECT_URL` and the `ADMIN_*` variables in local operator configuration.
+
+For development, `npm run dev` loads `.env` with watch mode. To run the compiled server with the local development file, use `npm run start:local` from `backend/`.
 
 ## Optional local production startup
 

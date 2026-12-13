@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "node --env-file=.env --watch --import tsx src/server.ts",
     "build": "npm run db:generate && tsc -p tsconfig.build.json",
-    "start": "node --env-file=.env dist/server.js",
+    "start": "node dist/production.js",
+    "start:local": "node --env-file=.env dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "prisma generate",
@@ -17,7 +18,7 @@
     "db:migrate:test": "prisma migrate deploy --config prisma.test.config.ts",
     "admin:create": "node --env-file=.env --import tsx scripts/create-admin.ts",
     "db:seed": "node --env-file=.env --import tsx scripts/seed-demo.ts",
-    "start:prod": "node dist/production.js",
+    "start:prod": "npm start",
     "start:prod:local": "node --env-file=.env.production dist/production.js",
     "db:preflight:prod": "node --import tsx scripts/production-migrations.ts check",
     "db:migrate:prod": "node --import tsx scripts/production-migrations.ts deploy",

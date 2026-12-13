@@ -58,3 +58,7 @@ The RED checkpoint captured five expected failures for the previous provisioning
 ## Render backend preparation
 
 The hosted startup RED checkpoint reproduced four failures caused by the local production env-file dependency. GREEN verified an env-file-free Node 24 build and startup, Render-style port binding, health, exact-origin CORS, and safe JSON errors. All 74 backend tests passed using disposable PostgreSQL. A separate read-only Neon pooler check confirmed the production Prisma schema and existing record counts. Render deployment awaits approval.
+
+## Render npm start regression
+
+RED reproduced Render's missing `.env` error by running the compiled application through `npm start` in an env-file-free fixture. GREEN routed `npm start` through the hosted production entry point and preserved the local env-file startup under `start:local`. The clean build generated Prisma Client, all 74 backend tests passed on disposable PostgreSQL, and the local startup smoke check passed.
