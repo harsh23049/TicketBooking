@@ -50,3 +50,7 @@ RED returned seven expected failures. GREEN passed all 54 tests, typecheck, and 
 ## Frontend and final verification
 
 The customer and administrator flows passed in Chrome on the real isolated API. Captured desktop discovery, mobile discovery, My Bookings, and admin event management. Final validation passed 54 backend tests, three frontend unit tests, two Chrome journeys, both builds, lint, migration checks, and dependency audits. See TEST_REPORT.md.
+
+## Production administrator and demo data
+
+The RED checkpoint captured five expected failures for the previous provisioning behavior and six-event catalog. GREEN passed 70 backend tests on disposable PostgreSQL. A separate rehearsal verified one administrator, ten events, an unchanged rerun, rejection of an existing regular account, rejection of the wrong database, and zero bookings. Offline preflight also passed with synthetic credentials. Production execution awaits approval.

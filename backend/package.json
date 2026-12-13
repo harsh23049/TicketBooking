@@ -19,7 +19,9 @@
     "db:seed": "node --env-file=.env --import tsx scripts/seed-demo.ts",
     "start:prod": "node dist/production.js",
     "db:preflight:prod": "node --import tsx scripts/production-migrations.ts check",
-    "db:migrate:prod": "node --import tsx scripts/production-migrations.ts deploy"
+    "db:migrate:prod": "node --import tsx scripts/production-migrations.ts deploy",
+    "db:provision:prod:check": "npm run db:preflight:prod && node --import tsx scripts/production-data.ts check",
+    "db:provision:prod": "npm run db:preflight:prod && node --import tsx scripts/production-data.ts apply"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

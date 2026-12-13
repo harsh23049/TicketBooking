@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { compare } from "bcrypt";
 import { expect, test, vi } from "vitest";
 import type { Prisma } from "../src/generated/prisma/client.js";
@@ -6,7 +7,7 @@ import { demoEventRows, provisionAdministrator, readAdminInput, seedDemoEvents }
 const credential = readAdminInput({
   ADMIN_NAME: "Fixture Administrator",
   ADMIN_EMAIL: "  FIXTURE@example.test  ",
-  ADMIN_PASSWORD: "fixture-only passphrase",
+  ADMIN_PASSWORD: randomUUID(),
 }).data!;
 
 function accounts(role?: "ADMIN" | "USER") {

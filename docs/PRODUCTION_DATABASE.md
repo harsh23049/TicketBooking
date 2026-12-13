@@ -44,6 +44,32 @@ The command runs the same local checks, connects to the pinned direct endpoint, 
 
 The application and Prisma migration history use the `ticketbooking` PostgreSQL schema. Prisma rejected the initial deploy in a local rehearsal when the sample table made `public` nonempty. A separate schema let the existing committed migrations apply while preserving `public.playing_with_neon`. The direct Neon role needs permission to create the application schema. The pooled runtime role needs access to that schema and its application tables.
 
+## Provision an administrator and demo events
+
+In the ignored `backend/.env.production` file, set these three additional variables locally. Keep the existing Neon values in place.
+
+| Key | Value |
+| --- | --- |
+| `ADMIN_NAME` | Display name for the administrator |
+| `ADMIN_EMAIL` | An email address you control. The script trims and lowercases it. |
+| `ADMIN_PASSWORD` | A unique generated password. The shared validator requires at least eight characters and accepts up to 72 UTF-8 bytes. |
+
+Run the offline preflight first:
+
+```sh
+npm --prefix backend run db:provision:prod:check
+```
+
+After approving the production data changes, apply the plan. In a fresh checkout, run `npm --prefix backend run db:generate` first to generate the Prisma client.
+
+```sh
+npm --prefix backend run db:provision:prod
+```
+
+The apply command reruns the production URL and committed-migration guards, then verifies `current_database()` on the pinned direct Neon connection before writing. It provisions the administrator and demo events in one transaction in the `ticketbooking` schema. The administrator uses the same bcrypt cost as existing provisioning. An account with the same normalized email and existing ADMIN role is kept as is. If a regular account owns the email, the command stops and rolls back. After successful provisioning, remove the three `ADMIN_*` values from the file. Your configured administrator password remains valid.
+
+The ten fictional demo events have stable codes, ten categories, India-local start times on future dates, INR prices, and initial availability equal to capacity. Reruns skip existing event codes and preserve their dates, prices, and inventory. The command adds only administrator and event records.
+
 ## Start the production API after migration
 
 Set `JWT_SECRET` to a unique random value of at least 32 bytes, and set `FRONTEND_ORIGIN` to the actual frontend origin. Supply them in `backend/.env.production` or via the startup environment. Then run:
