@@ -27,7 +27,7 @@ export function productionConnection(
   }
 
   const value = environment[key];
-  if (!value) throw new ProductionConfigError(`${key} is empty in backend/.env.production.`);
+  if (!value) throw new ProductionConfigError(`${key} is required for the production database.`);
 
   let url: URL;
   try {

@@ -54,3 +54,7 @@ The customer and administrator flows passed in Chrome on the real isolated API. 
 ## Production administrator and demo data
 
 The RED checkpoint captured five expected failures for the previous provisioning behavior and six-event catalog. GREEN passed 70 backend tests on disposable PostgreSQL. A separate rehearsal verified one administrator, ten events, an unchanged rerun, rejection of an existing regular account, rejection of the wrong database, and zero bookings. Offline preflight also passed with synthetic credentials. Production execution awaits approval.
+
+## Render backend preparation
+
+The hosted startup RED checkpoint reproduced four failures caused by the local production env-file dependency. GREEN verified an env-file-free Node 24 build and startup, Render-style port binding, health, exact-origin CORS, and safe JSON errors. All 74 backend tests passed using disposable PostgreSQL. A separate read-only Neon pooler check confirmed the production Prisma schema and existing record counts. Render deployment awaits approval.

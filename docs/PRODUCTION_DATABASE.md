@@ -1,6 +1,6 @@
 # Neon production database
 
-The backend uses the Neon AWS Singapore endpoint for the `production` branch and database `ticketbooking_prod`. The production commands load `backend/.env.production` explicitly. Standard local commands still use their existing development and test configuration.
+The backend uses the Neon AWS Singapore endpoint for the `production` branch and database `ticketbooking_prod`. The migration and provisioning commands load `backend/.env.production` explicitly. The hosted API reads its process environment. Standard local commands still use their existing development and test configuration.
 
 ## Configure and check offline
 
@@ -70,13 +70,38 @@ The apply command reruns the production URL and committed-migration guards, then
 
 The ten fictional demo events have stable codes, ten categories, India-local start times on future dates, INR prices, and initial availability equal to capacity. Reruns skip existing event codes and preserve their dates, prices, and inventory. The command adds only administrator and event records.
 
-## Start the production API after migration
+## Render dashboard configuration
 
-Set `JWT_SECRET` to a unique random value of at least 32 bytes, and set `FRONTEND_ORIGIN` to the actual frontend origin. Supply them in `backend/.env.production` or via the startup environment. Then run:
+| Setting | Value |
+| --- | --- |
+| Service type | Web Service |
+| Repository | `harsh23049/TicketBooking` |
+| Root directory | `backend` |
+| Branch | `main` |
+| Runtime | Node |
+| Node.js version | `24.24.0`, set with `NODE_VERSION` |
+| Build command | `npm ci --include=dev && npm run build` |
+| Start command | `npm run start:prod` |
+| Health check path | `/api/health` |
+
+Set the following values in Render's environment settings:
+
+| Key | Value |
+| --- | --- |
+| `NODE_VERSION` | `24.24.0` |
+| `DATABASE_URL` | The full pooled Neon URL for `ticketbooking_prod`, with the `-pooler` hostname and original TLS parameters |
+| `NEON_DIRECT_HOST` | The already pinned direct Neon hostname, used to validate the pooled endpoint |
+| `JWT_SECRET` | A unique random secret of at least 32 bytes |
+| `FRONTEND_ORIGIN` | Once Vercel is live, set the exact HTTPS origin, for example `https://your-project.vercel.app`. Omit the trailing slash and path. Until this is set, cross-origin browser requests receive no CORS permission. |
+| `PORT` | Supplied by Render. The server binds to `0.0.0.0` on that port. |
+
+The build installs locked dependencies, generates the Prisma client, and compiles TypeScript. The start command opens the HTTP listener using dashboard variables. Migrations and provisioning remain separate operator commands. The `/api/health` endpoint verifies HTTP liveness. Prisma uses the pooled database URL and explicitly targets the `ticketbooking` schema. Keep `DIRECT_URL` and the `ADMIN_*` variables in local operator configuration.
+
+## Optional local production startup
+
+For an explicit local run using the ignored production environment file, configure `JWT_SECRET` and the desired `FRONTEND_ORIGIN` in `backend/.env.production`. Then run:
 
 ```sh
 npm --prefix backend run build
-npm --prefix backend run start:prod
+npm --prefix backend run start:prod:local
 ```
-
-The production entry point uses only the pooled database URL. Prisma's generated queries and the booking and cancellation SQL explicitly target the application schema, so they do not depend on session-level schema settings in the pooler.

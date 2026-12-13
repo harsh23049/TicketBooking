@@ -1,11 +1,14 @@
 import { useProductionDatabase } from "./config/database.js";
-import { ProductionConfigError, productionConnection, readProductionEnvironment } from "./config/production.js";
+import { ProductionConfigError, productionConnection } from "./config/production.js";
 
 try {
-  const environment = readProductionEnvironment();
-  const url = productionConnection(environment, "DATABASE_URL");
-  for (const name of ["JWT_SECRET", "FRONTEND_ORIGIN", "PORT"]) {
-    if (environment[name] !== undefined) process.env[name] = environment[name];
+  const url = productionConnection(process.env, "DATABASE_URL");
+  const frontendOrigin = process.env.FRONTEND_ORIGIN;
+  if (frontendOrigin) {
+    const parsed = URL.parse(frontendOrigin);
+    if (!parsed || !["http:", "https:"].includes(parsed.protocol) || parsed.origin !== frontendOrigin) {
+      throw new ProductionConfigError("FRONTEND_ORIGIN must be a single HTTP(S) origin without a trailing slash or path.");
+    }
   }
 
   if (Buffer.byteLength(process.env.JWT_SECRET ?? "") < 32) {

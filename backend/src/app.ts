@@ -8,7 +8,11 @@ import { eventRouter } from "./modules/events/event.routes.js";
 
 export const app = express();
 
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN ?? "http://localhost:5173" }));
+const frontendOrigin = process.env.FRONTEND_ORIGIN ??
+  (process.env.NODE_ENV === "production" ? undefined : "http://localhost:5173");
+app.use(cors({
+  origin: (origin, callback) => callback(null, Boolean(frontendOrigin && origin === frontendOrigin)),
+}));
 app.use(express.json());
 
 app.get("/api/health", (_request, response) => {

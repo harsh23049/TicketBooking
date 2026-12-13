@@ -18,6 +18,7 @@
     "admin:create": "node --env-file=.env --import tsx scripts/create-admin.ts",
     "db:seed": "node --env-file=.env --import tsx scripts/seed-demo.ts",
     "start:prod": "node dist/production.js",
+    "start:prod:local": "node --env-file=.env.production dist/production.js",
     "db:preflight:prod": "node --import tsx scripts/production-migrations.ts check",
     "db:migrate:prod": "node --import tsx scripts/production-migrations.ts deploy",
     "db:provision:prod:check": "npm run db:preflight:prod && node --import tsx scripts/production-data.ts check",
