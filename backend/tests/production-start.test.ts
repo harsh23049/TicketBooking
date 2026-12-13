@@ -1,13 +1,31 @@
-import { spawn, type ChildProcess } from "node:child_process";
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
-import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { expect, test } from "vitest";
+import { delimiter, dirname, join, resolve } from "node:path";
+import { afterAll, beforeAll, expect, test } from "vitest";
 
 const host = "ep-fixture-app.ap-southeast-1.aws.neon.tech";
 const origin = "https://ticketbooking-fixture.vercel.app";
+
+let fixture: string | undefined;
+
+beforeAll(() => {
+  fixture = mkdtempSync(join(tmpdir(), "ticketbooking-start-"));
+  cpSync("src", join(fixture, "src"), { recursive: true });
+  for (const file of ["package.json", "tsconfig.json", "tsconfig.build.json"]) {
+    cpSync(file, join(fixture, file));
+  }
+  symlinkSync(resolve("node_modules"), join(fixture, "node_modules"), "dir");
+  execFileSync(process.execPath, [resolve("node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json"], {
+    cwd: fixture,
+  });
+});
+
+afterAll(() => {
+  if (fixture) rmSync(fixture, { recursive: true, force: true });
+});
 
 async function availablePort() {
   const listener = createServer().listen(0, "127.0.0.1");
@@ -23,15 +41,13 @@ async function withProductionProcess(
   verify: (child: ChildProcess, output: Promise<string>, port: number) => Promise<void>,
 ) {
   const port = await availablePort();
-  const fixture = mkdtempSync(join(tmpdir(), "ticketbooking-start-"));
   let child: ChildProcess | undefined;
   try {
-    cpSync("src", join(fixture, "src"), { recursive: true });
-    symlinkSync(resolve("node_modules"), join(fixture, "node_modules"), "dir");
-    writeFileSync(join(fixture, "package.json"), '{"type":"module"}');
-    child = spawn(process.execPath, ["--import", "tsx", "src/production.ts"], {
+    child = spawn("npm", ["start"], {
       cwd: fixture,
+      detached: true,
       env: {
+        PATH: dirname(process.execPath) + delimiter + (process.env.PATH ?? ""),
         DATABASE_URL: `postgresql://fixture:fake@${host.replace(".", "-pooler.")}/ticketbooking_prod?sslmode=require`,
         NEON_DIRECT_HOST: host,
         JWT_SECRET: "test-only-hosted-startup-signing-key",
@@ -51,19 +67,20 @@ async function withProductionProcess(
       child?.stderr?.on("data", collect);
       child?.once("error", reject);
       child?.once("close", () => done(messages));
+      AbortSignal.timeout(6_000).addEventListener("abort", () => reject(new Error("npm start did not bind or exit.")), { once: true });
     });
     await verify(child, output, port);
   } finally {
     if (child && child.exitCode === null && child.signalCode === null) {
       const closed = once(child, "close");
-      child.kill();
+      if (process.platform === "win32" || !child.pid) child.kill();
+      else process.kill(-child.pid, "SIGTERM");
       await closed;
     }
-    rmSync(fixture, { recursive: true, force: true });
   }
 }
 
-test("starts from hosted environment variables and applies the exact browser origin", async () => {
+test("npm start uses hosted environment variables and applies the exact browser origin", async () => {
   await withProductionProcess({}, async (_child, output, port) => {
     expect(await output).toContain(`0.0.0.0:${port}`);
     const root = `http://127.0.0.1:${port}`;
