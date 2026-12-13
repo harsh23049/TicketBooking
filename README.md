@@ -122,3 +122,6 @@ The MVP does not process payments or send email. Authentication uses a two-hour 
 OpenAI Codex helped interpret the assessment, plan the architecture, implement the backend and frontend, write and run tests, investigate failures, and draft documentation. It captured the screenshots by running the actual application in Chrome. PostgreSQL integration tests were used to verify behavior where code inspection alone could miss races or rollback defects. AI assistance accelerated scaffolding and troubleshooting. Its output still needed executable verification, especially for time-sensitive SQL, dependencies, and the browser–API contract.
 
 The user supplied the project requirements, setup choices, the initial GitHub repository, and the progression from reviewed milestones to autonomous execution. The user's personal reflection on how AI affected their learning and workflow remains to be added by the user. The status of original conversation records is documented in [prompts/](prompts/README.md).
+
+
+The AI co-author email follows the format provided in the assessment instructions. GitHub appears to associate this email with an existing account named `ai` (Andrey Sitnik). The intended co-author is OpenAI Codex, not that individual.
