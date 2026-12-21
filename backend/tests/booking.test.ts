@@ -63,11 +63,11 @@ test("requires authentication and returns 404 for an unknown event", async () =>
   expect(response.body).toEqual({ error: "Event not found." });
 });
 
-test("only one simultaneous seven-seat request can claim ten seats", async () => {
-  const id = await data.event();
-  const responses = await Promise.all([book(id, 7), book(id, 7, second.authorization)]);
+test("only one simultaneous four-seat request can claim seven seats", async () => {
+  const id = await data.event({ seats: 7 });
+  const responses = await Promise.all([book(id, 4), book(id, 4, second.authorization)]);
   expect(responses.map((response) => response.status).sort()).toEqual([201, 409]);
-  expect(await inventory(id)).toEqual({ seats: 3, bookings: [{ totalPrice: "1753.50", tickets: 7 }] });
+  expect(await inventory(id)).toEqual({ seats: 3, bookings: [{ totalPrice: "1002.00", tickets: 4 }] });
 });
 
 test("rolls back seat deduction if booking persistence fails", async () => {
@@ -88,4 +88,23 @@ test("rolls back seat deduction if booking persistence fails", async () => {
   } finally {
     await data.pool.query(`DROP FUNCTION "${identifier}"()`);
   }
+});
+
+test("limits each user to five confirmed tickets per event", async () => {
+  const id = await data.event();
+  await book(id, 6).expect(409);
+  const first = await book(id, 3).expect(201);
+  await book(id, 2).expect(201);
+  await book(id, 1).expect(409);
+  await book(await data.event(), 5).expect(201);
+  await book(id, 5, second.authorization).expect(201);
+  await api.post(`/api/bookings/${first.body.booking.id}/cancel`).set("Authorization", user.authorization).expect(200);
+  await book(id, 3).expect(201);
+});
+
+test("concurrent bookings cannot exceed the user limit", async () => {
+  const id = await data.event();
+  const responses = await Promise.all([book(id, 3), book(id, 3)]);
+  expect(responses.map(response => response.status).sort()).toEqual([201, 409]);
+  expect((await inventory(id)).seats).toBe(7);
 });
