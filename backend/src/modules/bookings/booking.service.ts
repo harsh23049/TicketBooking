@@ -13,6 +13,14 @@ export function bookEvent(eventId: string, userId: string, tickets: number) {
   return database().$transaction(async (transaction) => {
     // Lock first so the time check runs after any competing event write.
     await lockEvent(transaction, eventId);
+    const { _sum } = await transaction.booking.aggregate({
+      where: { eventId, userId, status: "CONFIRMED" },
+      _sum: { tickets: true },
+    });
+    if ((_sum.tickets ?? 0) + tickets > 5) {
+      throw new HttpError(409, "You can book at most 5 tickets per event.");
+    }
+
     const [event] = await transaction.$queryRaw<{ price: string; bookedAt: Date }[]>`
       UPDATE ${Prisma.raw(databaseSchema())}."Event"
       SET "availableSeats" = "availableSeats" - ${tickets}::integer,
